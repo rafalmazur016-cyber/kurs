@@ -60,3 +60,11 @@ export async function archiveReport(id) {
 
   return result.affectedRows > 0;
 }
+
+export async function createReport(idUzytkownik, temat, tresc) {
+  await query(
+    `INSERT INTO zgloszenia (temat, tresc, data_zgloszenia, czy_archiwalne, id_zglaszajacy)
+     VALUES (:temat, :tresc, NOW(), 0, :idUzytkownik)`,
+    { idUzytkownik, temat, tresc }
+  );
+}

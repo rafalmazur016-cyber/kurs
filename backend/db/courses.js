@@ -1,5 +1,14 @@
 import { query, queryOne } from './pool.js';
 
+export async function createCourse({ nazwa, idKategoria, idAutor, obraz }) {
+  const result = await query(
+    `INSERT INTO kursy (nazwa, id_kategoria_kursu, autor, obraz_podgladu, data_utworzenia)
+     VALUES (:nazwa, :idKategoria, :idAutor, :obraz, NOW())`,
+    { nazwa, idKategoria, idAutor, obraz }
+  );
+  return result.insertId;
+}
+
 export async function listCourses({ limit = 50, offset = 0 } = {}) {
   return query(
     `SELECT k.id_kurs, k.nazwa, k.data_utworzenia, k.obraz_podgladu,
@@ -48,7 +57,8 @@ export async function listCoursesByCategory(idKategoria) {
 export async function listCoursesByAuthor(idAutor) {
   return query(
     `SELECT k.id_kurs, k.nazwa, k.data_utworzenia, k.obraz_podgladu,
-            kat.nazwa AS kategoria
+            k.id_kategoria_kursu, kat.nazwa AS kategoria,
+            (SELECT COUNT(*) FROM uzytkownicy_kursy uk WHERE uk.id_kurs = k.id_kurs) AS ile_zapisow
      FROM kursy k
      JOIN kategorie_kursow kat ON kat.id_kategoria_kursu = k.id_kategoria_kursu
      WHERE k.autor = :idAutor

@@ -63,6 +63,15 @@ export default function Navbar() {
 							Wyloguj
 						</button>
 					)}
+
+					{user && !user.isAdmin && (
+						<Link
+							to="/pomoc"
+							className="text-sm font-medium text-gray-600 transition-colors hover:text-blue-600"
+						>
+							Pomoc
+						</Link>
+					)}
 				</div>
 			</nav>
 		</header>

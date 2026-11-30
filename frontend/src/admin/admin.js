@@ -31,3 +31,11 @@ export function getReports(authFetch) {
 export function archiveReport(authFetch, id) {
 	return request(authFetch, `/reports/${id}/archive`, { method: "PATCH" });
 }
+
+export function getCourses(authFetch) {
+	return request(authFetch, "/courses");
+}
+
+export function deleteCourse(authFetch, id) {
+	return request(authFetch, `/courses/${id}`, { method: "DELETE" });
+}

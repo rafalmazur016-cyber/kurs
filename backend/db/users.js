@@ -157,3 +157,12 @@ export async function listAllUsers() {
      ORDER BY u.czy_admin DESC, u.nazwa`
   );
 }
+
+export async function deleteUserTestAnswers(idUzytkownik) {
+  await query(
+    `DELETE po FROM podejscie_odpowiedz po
+     JOIN testy_podejscia tp ON tp.id_testy_podejscia = po.id_testy_podejscia
+     WHERE tp.id_uzytkownik = :idUzytkownik`,
+    { idUzytkownik }
+  );
+}

@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useLocation } from "react-router";
 import { useAuth } from "@/auth/AuthContext";
 import AdminZgloszenia from "@/components/AdminZgloszenia";
 import AdminUzytkownicy from "@/components/AdminUzytkownicy";
+import AdminKursy from "@/components/AdminKursy";
 import KategorieKursow from "@/components/KategorieKursow";
 
 const SECTIONS = [
@@ -13,7 +15,8 @@ const SECTIONS = [
 
 export default function Admin() {
 	const { logout } = useAuth();
-	const [section, setSection] = useState("zgloszenia");
+	const location = useLocation();
+	const [section, setSection] = useState(location.state?.section ?? "zgloszenia");
 
 	return (
 		<div className="flex min-h-screen bg-white">
@@ -52,12 +55,7 @@ export default function Admin() {
 				<div className="mx-auto max-w-4xl">
 					{section === "zgloszenia" && <AdminZgloszenia />}
 					{section === "uzytkownicy" && <AdminUzytkownicy />}
-					{section === "kursy" && (
-						<>
-							<h2 className="text-lg font-semibold text-gray-900">Przegląd kursów</h2>
-							<p className="mt-2 text-gray-600">Ta sekcja jest w przygotowaniu.</p>
-						</>
-					)}
+					{section === "kursy" && <AdminKursy />}
 					{section === "kategorie" && <KategorieKursow />}
 				</div>
 			</main>
